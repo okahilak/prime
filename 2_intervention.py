@@ -864,6 +864,9 @@ class Decider:
         print(f"Post low-pass (500 Hz): {'on' if self.preprocessor.calibration_params['post_lowpass'] else 'off'}")
         bad_channels = self.preprocessor.calibration_params['bad_channels']
         print(f"Calibration detected {len(bad_channels)} bad channels: {', '.join(bad_channels) if bad_channels else 'none'}")
+        dipole_info = self.dipole_fitter.fitting_info
+        start_s, end_s = dipole_info['index_range_s']   # first and last sample of the dipole window
+        print(f"Dipole fit: R2 = {dipole_info['r2']:.3f}, window {start_s * 1000:.1f}-{end_s * 1000:.1f} ms")
         self.write_calibration_summary(num_calibration_trials)
 
         self.is_calibrated = True
