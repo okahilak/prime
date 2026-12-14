@@ -214,7 +214,8 @@ def _detect_bad_channels_post(epochs, options, time_range):
         cropped = epochs.copy().crop(time_range[0], time_range[1])
     else:
         cropped = epochs.copy()
-    return _get_bad_channels_epoched(cropped, False, False, False, False, options['z_score_threshold_auc'])
+    bad_channels, _ = _get_bad_channels_epoched_once(cropped.set_eeg_reference('average', projection=False, verbose=False), False, False, False, False, options['z_score_threshold_auc'])
+    return bad_channels, {ch: ['auc'] for ch in bad_channels}
 
 
 def _interpolate_bad_channels(epochs, bad_channels, interpolation_info):
